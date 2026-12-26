@@ -1,0 +1,198 @@
+{
+  "id": "anipm-universal-mumei",
+  "name": "AniPM Universal (Mumei Edition)",
+  "version": "3.3.0",
+  "apiVersion": 37,
+  "author": "Lif Reizei, Mumei & Nova",
+  "description": "Plugin definitivo para Ani.pm con reproducción híbrida (API oficial + Settlar + Scraper HTML + captura de navegador), failover multi-dominio y selección inteligente de Audio/Subtítulos.",
+  "langs": ["es", "en"],
+  "nsfw": false,
+  "discoverable": true,
+  "entry": "plugin.js",
+  "color": "#8BC34A",
+  "section": { "label": "AniPM Universal", "labelEn": "AniPM Universal" },
+  "screen": {
+    "label": "AniPM Universal",
+    "labelEn": "AniPM Universal",
+    "icon": "movie",
+    "menuOpens": "screen",
+    "opensFrom": ["menu", "settings"],
+    "settingsButton": { "label": "Abrir plugin", "labelEn": "Open plugin" },
+    "settingsIn": "both"
+  },
+  "categories": ["anime"],
+  "browser": true,
+  "capabilities": [
+    "home",
+    "browse",
+    "search",
+    "episodes",
+    "resolve",
+    "screen",
+    "progress",
+    "segments"
+  ],
+  "hosts": [
+    "anipm.pk", "*.anipm.pk",
+    "ani.nz", "*.ani.nz",
+    "ani.vg", "*.ani.vg",
+    "ani.pm", "*.ani.pm",
+    "anipm.tv", "*.anipm.tv",
+    "anipm.net", "*.anipm.net",
+    "anipm.org", "*.anipm.org",
+    "anipm.xyz", "*.anipm.xyz",
+    "anipm.live", "*.anipm.live",
+    "anipm.online", "*.anipm.online",
+    "embed.settlar.io", "*.settlar.io", "settlar.io",
+    "api.aniskip.com",
+    "graphql.anilist.co", "*.anilist.co"
+  ],
+  "settings": [
+    {
+      "key": "device_profile",
+      "label": "Dispositivo",
+      "type": "select",
+      "default": "auto",
+      "options": [
+        { "value": "auto", "label": "Auto (Detección)" },
+        { "value": "tv", "label": "TV / Box" },
+        { "value": "mobile", "label": "Celular" },
+        { "value": "pc", "label": "PC" },
+        { "value": "custom", "label": "Manual" }
+      ]
+    },
+    {
+      "key": "audio_mode",
+      "label": "Modo de Audio",
+      "type": "select",
+      "default": "auto",
+      "options": [
+        { "value": "auto", "label": "Auto (Prioridades Mumei)" },
+        { "value": "manual", "label": "Manual (Personalizado)" }
+      ]
+    },
+    {
+      "key": "audio_priority_order",
+      "label": "Orden de prioridad Audio (Auto)",
+      "type": "select",
+      "default": "jpn,lat,esp,eng",
+      "options": [
+        { "value": "jpn,lat,esp,eng", "label": "Japonés → Latino → Español → Inglés" },
+        { "value": "lat,esp,eng,jpn", "label": "Latino → Español → Inglés → Japonés" },
+        { "value": "eng,esp,lat,jpn", "label": "Inglés → Español → Latino → Japonés" }
+      ]
+    },
+    {
+      "key": "subs_mode",
+      "label": "Modo de Subtítulos",
+      "type": "select",
+      "default": "auto",
+      "options": [
+        { "value": "auto", "label": "Auto (Prioridades Mumei)" },
+        { "value": "manual", "label": "Manual (Personalizado)" }
+      ]
+    },
+    {
+      "key": "subs_priority_order",
+      "label": "Orden de prioridad Subs (Auto)",
+      "type": "select",
+      "default": "lat,esp,eng",
+      "options": [
+        { "value": "lat,esp,eng", "label": "Latino → Español → Inglés" },
+        { "value": "esp,lat,eng", "label": "Español → Latino → Inglés" },
+        { "value": "eng,lat,esp", "label": "Inglés → Latino → Español" }
+      ]
+    },
+    {
+      "key": "resolve_mode",
+      "label": "Modo de resolución (AniPM)",
+      "labelEn": "Resolve mode (AniPM)",
+      "type": "select",
+      "default": "auto",
+      "options": [
+        { "value": "auto", "label": "API → Fallback Scraper/Captura" },
+        { "value": "official", "label": "API Oficial sola" },
+        { "value": "fallback", "label": "Fallback (HTML/Captura)" }
+      ]
+    },
+    {
+      "key": "anipm_domain",
+      "label": "Dominio AniPM",
+      "labelEn": "AniPM Domain",
+      "type": "select",
+      "default": "auto",
+      "options": [
+        { "value": "auto", "label": "Auto (detectar)" },
+        { "value": "anipm.pk", "label": "anipm.pk (principal)" },
+        { "value": "ani.nz", "label": "ani.nz" },
+        { "value": "ani.vg", "label": "ani.vg" },
+        { "value": "ani.pm", "label": "ani.pm" },
+        { "value": "anipm.net", "label": "anipm.net (backup)" },
+        { "value": "anipm.org", "label": "anipm.org (backup)" },
+        { "value": "anipm.xyz", "label": "anipm.xyz (backup)" },
+        { "value": "anipm.live", "label": "anipm.live (backup)" },
+        { "value": "anipm.online", "label": "anipm.online (backup)" }
+      ]
+    },
+    {
+      "key": "enable_hybrid",
+      "label": "Modo Híbrido (API + Scraper)",
+      "labelEn": "Hybrid mode (API + Scraper)",
+      "type": "toggle",
+      "default": true
+    },
+    {
+      "key": "anilist_enrich",
+      "label": "Enriquecer con AniList (más lento)",
+      "labelEn": "Enrich with AniList (slower)",
+      "type": "toggle",
+      "default": true
+    },
+    {
+      "key": "enable_aniskip",
+      "label": "Saltar intro/outro (AniSkip)",
+      "labelEn": "Skip intro/outro (AniSkip)",
+      "type": "toggle",
+      "default": true
+    }
+  ],
+  "profiles": {
+    "tv": {
+      "audio_mode": "auto",
+      "subs_mode": "auto",
+      "audio_priority_order": "jpn,lat,esp,eng",
+      "subs_priority_order": "lat,esp,eng",
+      "resolve_mode": "auto",
+      "enable_hybrid": true,
+      "anilist_enrich": true,
+      "enable_aniskip": true,
+      "precache_limit_mb": 100,
+      "force_hls": true
+    },
+    "mobile": {
+      "audio_mode": "manual",
+      "subs_mode": "manual",
+      "audio_priority_order": "jpn,lat,esp,eng",
+      "subs_priority_order": "lat,esp,eng",
+      "resolve_mode": "fallback",
+      "enable_hybrid": true,
+      "anilist_enrich": false,
+      "enable_aniskip": true,
+      "precache_limit_mb": 20,
+      "force_hls": false
+    },
+    "pc": {
+      "audio_mode": "auto",
+      "subs_mode": "auto",
+      "audio_priority_order": "jpn,lat,esp,eng",
+      "subs_priority_order": "lat,esp,eng",
+      "resolve_mode": "auto",
+      "enable_hybrid": true,
+      "anilist_enrich": true,
+      "enable_aniskip": true,
+      "precache_limit_mb": 50,
+      "force_hls": true
+    }
+  },
+  "icon": "icon.png"
+}
